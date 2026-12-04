@@ -1,27 +1,52 @@
-# LogLens - find all your log problems fast
+# LogLens
 
-LogLens is a really simple program that tells you what's happening in your logs. It is useful for developers, IT staff, customers, and anybody who has a computer. You don't really need to know anything about log files to get started. It finds problems in your files, so you can use it to make decisions about your system. Your data is always 100% secure.
+LogLens is a local Python script that counts records in a CSV log file. It can be used to answer questions like “How many error records are in this log?” The count alone cannot tell you what caused an error. LogLens reads the file without changing it, and your log data stays on your computer.
 
-## Requirements and things
+## Requirements
 
-You need Python. Most computers already have it, and version 3.6 or later should be good enough. It works on Windows, Mac, and Linux. Other than that, there is not much to know.
+- Python 3.10 or newer. LogLens uses only the Python standard library.
+- A CSV file with the headers `timestamp`, `level`, and `message`. The [sample log](data/sample_logs.csv) is ready to use.
 
-## Get started
+## Quick start
 
-First, get the project files from GitHub. Then install the program using `pip install log-lens` and run it by typing `loglens`. If you can't make it work, see docs/INSTALL.md. You probably won't need those instructions.
+Open a terminal in the folder containing `loglens.py`. If you still need the project files or want help finding that folder, follow the [installation guide](docs/INSTALL.md).
 
-## Using the program
+Run this command to count the error records in the sample log.
 
-Run the following command after you have found the correct folder:
+```bash
+python loglens.py --file data/sample_logs.csv --level ERROR
+```
 
-`loglens --input mylog.csv --severity error`
+Expected output:
 
-The software scans your log, fixes mistakes, and shows you what went wrong. You will see a number once it is finished. You can also run it on real production files without worrying about any side effects.
+```text
+Records matching ERROR: 2
+```
 
-## Input format
+## Choose which records to count
 
-The input should be a CSV file. Log files tend to have fields describing the time and what happened, but LogLens is flexible and will work with whatever columns your monitoring system uses. A small example is included somewhere in this repository.
+Use `--file` on every run to select the CSV. Add `--level` to count only records marked `INFO`, `WARN`, or `ERROR`. To count every record, leave out the filter.
 
-## Questions
+```bash
+python loglens.py --file data/sample_logs.csv
+```
 
-If something doesn't work, just contact the developers or create an issue. Make sure you describe the problem so somebody can help. This is a basic tool, so the instructions should be pretty obvious.
+Expected output:
+
+```text
+Records matching ALL: 6
+```
+
+To look up the available options in your terminal, run:
+
+```bash
+python loglens.py --help
+```
+
+## Input file requirements
+
+For your own log, replace `data/sample_logs.csv` with the path to your file. Check that its first row contains the column names `timestamp`, `level`, and `message`, spelled exactly as shown. Use uppercase values in the `level` column.
+
+## Troubleshooting and support
+
+If the sample command fails, start with the [troubleshooting steps](docs/INSTALL.md#troubleshooting). When asking for help, include the command and error message. Remove private details before sharing either one.
